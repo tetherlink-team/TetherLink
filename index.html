@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TetherLink — Bypass Carrier Hotspot Limits &amp; Throttle (Windows, Linux, Android)</title>
+    <meta name="description" content="Share unlimited Android mobile data to Windows PC and Linux over USB without using your hotspot cap or hitting carrier speed limits. No root required. Try free for 48 hours.">
+    <link rel="icon" type="image/jpeg" href="./icon.jpg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0B0D13;
+            --bg-card: #131722;
+            --bg-card-hover: #1A202E;
+            --accent-green: #00FF66;
+            --accent-green-glow: rgba(0, 255, 102, 0.25);
+            --accent-cyan: #00E5FF;
+            --text-main: #F7FAFC;
+            --text-muted: #94A3B8;
+            --border-color: #232938;
+            --border-highlight: rgba(0, 255, 102, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(ellipse 120% 650px at 50% -120px, rgba(0, 255, 102, 0.12) 0%, rgba(0, 229, 255, 0.03) 45%, transparent 75%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 48px 48px, 48px 48px;
+            background-position: center top, center top, center top;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 론칭 특가 상단 공지 바 */
+        .promo-banner {
+            background: rgba(0, 255, 102, 0.08);
+            border-bottom: 1px solid rgba(0, 255, 102, 0.22);
+            color: #E2E8F0;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .promo-banner strong.accent {
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .promo-banner strong.highlight {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .promo-banner a {
+            color: inherit;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s ease;
+        }
+
+        .promo-banner a:hover {
+            opacity: 0.85;
+        }
+
+        /* Navigation */
+        nav {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background-color: rgba(11, 13, 19, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            background-color: var(--accent-green);
+            color: #000;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        .btn-nav {
+            background-color: var(--accent-green);
+            color: #06080C;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-nav:hover {
+            box-shadow: 0 0 16px var(--accent-green-glow);
+            transform: translateY(-1px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 105px 0 75px;
+            text-align: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 102, 0.08);
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #00FF66 0%, #00E5FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: #06080C;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 28px var(--accent-green-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #1A202E;
+            color: #FFF;
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #232B3D;
+            border-color: #3B465E;
+        }
+
+        .apk-badge {
+            background: rgba(0, 255, 102, 0.12);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: 0.2px;
+            margin-left: 4px;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(0, 255, 102, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* 벤치마크 실측 인터랙티브 쇼케이스 섹션 */
+        .showcase {
+            padding: 40px 0 80px;
+        }
+
+        .showcase-container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .showcase-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .showcase-tab {
+            background-color: #0E121B;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .showcase-tab:hover {
+            color: var(--text-main);
+            border-color: #3B465E;
+        }
+
+        .showcase-tab.active {
+            background: rgba(0, 255, 102, 0.1);
+            border-color: var(--accent-green);
+            color: #FFFFFF;
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.2);
+        }
+
+        .showcase-item {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .showcase-item.active {
+            display: block;
+        }
+
+        .showcase-media {
+            width: 100%;
+            background-color: #080A0F;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .showcase-media img,
+        .showcase-media video {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .showcase-info {
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        .showcase-info h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .showcase-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* 통신사 검증 완료 카드 그리드 */
+        .carrier-proof {
+            max-width: 960px;
+            margin: 28px auto 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px 24px;
+        }
+
+        .carrier-proof-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .carrier-proof-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .carrier-proof-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .carrier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .carrier-card {
+            background: #0E121B;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .carrier-card:hover {
+            border-color: var(--border-highlight);
+            transform: translateY(-2px);
+        }
+
+        .carrier-region {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .carrier-names {
+            font-size: 0.85rem;
+            color: #E2E8F0;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 80px 0;
+        }
+
+        .pricing-card {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent-green);
+            box-shadow: 0 0 32px rgba(0, 255, 102, 0.12);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .pricing-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin: 16px 0 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .pricing-price .original-price {
+            text-decoration: line-through;
+            color: #64748B;
+            font-size: 1.6rem;
+            font-weight: 500;
+        }
+
+        .pricing-price span.period {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .discount-tag {
+            display: inline-block;
+            background: rgba(0, 255, 102, 0.1);
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            color: var(--accent-green);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .pricing-list {
+            list-style: none;
+            text-align: left;
+            margin: 24px 0 28px 0;
+        }
+
+        .pricing-list li {
+            padding: 8px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-list li strong {
+            color: var(--text-main);
+        }
+
+        .disclaimer-box {
+            max-width: 640px;
+            margin: 32px auto 0 auto;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .disclaimer-box p {
+            color: #8892B0;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Legal / Modals */
+        .legal-section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .legal-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .legal-box h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--accent-cyan);
+        }
+
+        .legal-box p, .legal-box ul {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .legal-box ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can I share Android mobile data with my Windows PC or Linux without using hotspot data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Connect your Android smartphone (Android 8.0 or later) to your Windows PC or Linux system using a standard USB cable and launch TetherLink. Your computer's internet traffic is handled seamlessly through your phone's primary mobile data connection, keeping your dedicated hotspot quota untouched."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TetherLink bypass carrier hotspot speed throttling without root?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. TetherLink works out of the box without root access or an unlocked bootloader. Because your connection runs at full wired USB speeds rather than restricted hotspot tiers, you get full carrier bandwidth on supported unlimited data plans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does standard USB tethering still count toward my mobile hotspot cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Built-in phone tethering modes flag shared connections separately, allowing mobile carriers to throttle speeds or deduct from your monthly hotspot allowance. TetherLink avoids standard tethering bottlenecks so your connected PC enjoys the same unrestricted data access as your smartphone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is USB tethering with TetherLink suitable for low-ping online gaming on Windows 11?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Unlike wireless hotspots or heavy VPN-based workarounds that cause lag spikes and packet loss, TetherLink uses a lightweight wired USB connection engineered for stable ping, smooth online gaming, and fast large-file downloads on Windows 10/11 and Linux."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="brand">
+                <span>⚡ TetherLink</span>
+                <span class="brand-badge">LIVE</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-link">Architecture</a>
+                <a href="#benchmarks" class="nav-link">Benchmarks</a>
+                <a href="#download" class="nav-link">Download</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#legal" class="nav-link">Refund &amp; Terms</a>
+                <a href="https://2243482669641.gumroad.com/l/tetherlink-pro" target="_blank" class="btn-nav">Get Pro</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-tag">⚡ C-Native High Performance Packet Engine</div>
+            <h1 class="hero-title">TetherLink: Unlimited PC Tethering to <span>Bypass Hotspot Limits</span></h1>
+            <p class="hero-desc">Bypass carrier hotspot caps and eliminate proxy-induced bufferbloat. Transform your Android smartphone into a high-performance raw packet interface for Windows PC &amp; Linux.</p>
+
+            <div class="hero-cta" id="download">
+                <a id="btn-download-win" href="https://github.com/tetherlink-team/TetherLink/releases/latest/download/TetherLink_Setup_v1.2.3.zip" class="btn-primary">
+                    <span>⬇ Download 48-Hour Free Trial (Windows .zip)</span>
+                </a>
+                <a id="btn-download-linux" href="https://github.com/tetherlink-team/TetherLink/releases/latest/download/TetherLink_Installer.run" class="btn-secondary">
+                    <span>🐧 Download Linux CLI (.run)</span>
+                </a>
+                <a id="btn-download-apk" href="https://github.com/tetherlink-team/TetherLink/releases/latest/download/TetherLink_Mobile_v1.1.1.apk" class="btn-secondary">
+                    <span>📱 Download Android APK <span class="apk-badge">Android 8+ · No Root</span></span>
+                </a>
+            </div>
+
+            <!-- [Linux CLI 실행 및 라이선스 가이드 카드] -->
+            <div style="margin-top: 24px; max-width: 680px; margin-left: auto; margin-right: auto; background: #14171E; border: 1px solid #2D3748; border-radius: 8px; padding: 18px 20px; text-align: left; box-shadow: 0 4px 14px rgba(0,0,0,0.4);">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid #242B38; padding-bottom: 8px;">
+                    <span style="font-size: 13px; font-weight: 700; color: #00FF66; font-family: 'Segoe UI', sans-serif;">
+                        🐧 Linux CLI Quick Start &amp; Pro Activation
+                    </span>
+                    <span style="font-size: 11px; color: #718096; font-family: 'Segoe UI', sans-serif;">
+                        Root Required (TUN Interface)
+                    </span>
+                </div>
+
+                <!-- 1. 실행 권한 부여 및 트라이얼 구동 -->
+                <div style="margin-bottom: 10px;">
+                    <div style="font-size: 12px; color: #A0AEC0; margin-bottom: 4px; font-family: 'Segoe UI', sans-serif;">
+1. Grant permission &amp; run 48-Hour Free Trial:
+                    </div>
+                    <pre style="margin: 0; background: #0A0C10; color: #00E5FF; padding: 8px 12px; border-radius: 6px; font-family: Consolas, monospace; font-size: 12px; overflow-x: auto;">chmod +x TetherLink_Installer.run
+sudo ./TetherLink_Installer.run
+
+sudo tetherlink</pre>
+                </div>
+
+                <!-- 2. 영구 라이선스 키 등록 -->
+                <div>
+                    <div style="font-size: 12px; color: #A0AEC0; margin-bottom: 4px; font-family: 'Segoe UI', sans-serif;">
+2. Activate Lifetime Pro License:
+                    </div>
+                    <pre style="margin: 0; background: #0A0C10; color: #00FF66; padding: 8px 12px; border-radius: 6px; font-family: Consolas, monospace; font-size: 12px; overflow-x: auto;">sudo tetherlink --key YOUR-GUMROAD-LICENSE-KEY</pre>
+                </div>
+            </div>
+
+            <!-- VirusTotal 클린 인증 배지 (v1.2.3 무결성 인증) -->
+            <div style="margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem; color: #94A3B8;">
+                <span style="display: inline-block; width: 8px; height: 8px; background-color: var(--accent-green); border-radius: 50%;"></span>
+                <span>Security Verified:</span>
+                <a href="https://www.virustotal.com/gui/file/1da1bbe094d9bcf7a62774c6629e9f30be3c3d0f8e5bcc0ffa62ccb49f419b9c?nocache=1" target="_blank" rel="noopener noreferrer" style="color: var(--accent-green); text-decoration: underline; font-weight: 500;">
+                    VirusTotal Clean Report (66/66 Engines Verified)
+                </a>
+            </div>
+
+            <!-- 스마트스크린 실행 안내 문구 -->
+            <div style="margin-top: 8px; font-size: 0.8rem; color: #64748B;">
+                * First-time launch: If Windows SmartScreen appears, click <span style="color: #CBD5E1; text-decoration: underline;">"More info"</span> &rarr; <span style="color: var(--accent-green); font-weight: 600;">"Run anyway"</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Engineered for Kernel-Level Speed &amp; Raw Stability</h2>
+                <p>Kernel-level optimization bypassing user-mode proxy and NDIS bottlenecks.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Wintun Zero-Copy Driver</h3>
+                    <p>Direct L3 ring-buffer memory exchange eliminating packet drops and memory allocation overhead during heavy downloads, streaming, and gaming sessions.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡</div>
+                    <h3>Anti-Bufferbloat Pipeline</h3>
+                    <p>Dynamic MTU clamping (1400 Bytes) and async UDP/TCP packet scheduling prevent queue delay under heavy bandwidth loads.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔒</div>
+                    <h3>Direct NAT Optimization</h3>
+                    <p>Encapsulated local bridge optimizing packet delivery pathways and resolving strict NAT routing bottlenecks seamlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4단 실측 증거 인터랙티브 탭 쇼케이스 섹션 -->
+    <section class="showcase" id="benchmarks">
+        <div class="container">
+            <div class="section-header">
+                <h2>Verified Real-World Benchmarks &amp; Proof</h2>
+                <p>Independently tested and verified on AT&T 5G (Reddit Community Field Tests): zero hotspot deduction, 1.14+ Gbps sustained line rate, and zero bufferbloat.</p>
+            </div>
+
+            <div class="showcase-container">
+                <div class="showcase-tabs">
+                    <button class="showcase-tab active" onclick="switchTab(0)">⚡ 1,145.48 Mbps Speed (v1.2.0)</button>
+                    <button class="showcase-tab" onclick="switchTab(1)">🛡️ 94.76GB Zero Hotspot Leak</button>
+                    <button class="showcase-tab" onclick="switchTab(2)">🚀 257.78 MB/s Peak Engine I/O</button>
+                    <button class="showcase-tab" onclick="switchTab(3)">🐧 Debian Linux CLI</button>
+                </div>
+
+                <!-- 1번 탭: 1,145 Mbps 실시간 구동 비디오 (v1.2.0) -->
+                <div class="showcase-item active">
+                    <div class="showcase-media">
+                        <video 
+                            src="https://github.com/user-attachments/assets/f5df4a79-ec05-4083-928a-0e9e0e1933b9" 
+                            autoplay 
+                            muted 
+                            loop 
+                            playsinline 
+                            controls
+                            style="width: 100%; height: auto; max-height: 520px; object-fit: contain; display: block;">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="showcase-info">
+                        <h4>1,145.48 Mbps Sustained Line Rate at 26ms Ping</h4>
+                        <p>Zero bufferbloat, ultra-low latency direct transport saturating local gigabit cellular hardware bandwidth on v1.2.0 Hardened Zero-Copy Engine.</p>
+                    </div>
+                </div>
+
+                <!-- 2번 탭: AT&T 94.76 GB 무누수 증명 -->
+                <div class="showcase-item">
+                    <div class="showcase-media">
+                        <img src="https://github.com/user-attachments/assets/c92d9baa-8aff-4eb1-9c4a-c98600141f1f" alt="Carrier 0.00 GB Hotspot Deduction Proof">
+                    </div>
+                    <div class="showcase-info">
+                        <h4>94.76 GB Streamed with Exactly 0.00 GB Hotspot Deducted</h4>
+                        <p>100% of high-volume tethered PC traffic is recognized natively as on-device smartphone data by carrier metering.</p>
+                    </div>
+                </div>
+
+                <!-- 3번 탭: 실시간 제로카피 엔진 처리량 -->
+                <div class="showcase-item">
+                    <div class="showcase-media">
+                        <img src="https://github.com/user-attachments/assets/a07acfe8-569a-442c-bc51-ff4cdbdedc42" alt="Multi-Stream High Throughput Transfer">
+                    </div>
+                    <div class="showcase-info">
+                        <h4>Sustained 257.78 MB/s Under Heavy Multi-Stream Load</h4>
+                        <p>Rock-solid C-native zero-copy throughput without thread locking, micro-stutters, or connection drops.</p>
+                    </div>
+                </div>
+
+                <!-- 4번 탭: Debian Linux CLI -->
+                <div class="showcase-item">
+                    <div class="showcase-media">
+                        <img src="https://github.com/user-attachments/assets/ab94ba6d-a073-4ea0-98ea-757b1342b9d4" alt="TetherLink Headless Linux CLI on Debian 13">
+                    </div>
+                    <div class="showcase-info">
+                        <h4>Native Cross-Platform Engine for Linux Workstations</h4>
+                        <p>Standalone zero-dependency CLI binary providing kernel-level network bridging without ADB requirement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 글로벌 통신사 우회 검증 카드 그리드 -->
+            <div class="carrier-proof">
+                <div class="carrier-proof-header">
+                    <div class="carrier-proof-title">
+                        <span>🌐 Confirmed Carrier Bypass</span>
+                    </div>
+                    <span class="carrier-proof-subtitle">Verified raw L3 zero-quota packet routing</span>
+                </div>
+                <div class="carrier-grid">
+                    <div class="carrier-card">
+                        <span class="carrier-region">🌐 United States</span>
+                        <span class="carrier-names">Verizon, AT&amp;T, T-Mobile</span>
+                    </div>
+                    <div class="carrier-card">
+                        <span class="carrier-region">🌐 France</span>
+                        <span class="carrier-names">Bouygues Telecom</span>
+                    </div>
+                    <div class="carrier-card">
+                        <span class="carrier-region">🌐 South Korea, India &amp; Philippines</span>
+                        <span class="carrier-names">Major Regional Carriers</span>
+                    </div>
+                    <div class="carrier-card">
+                        <span class="carrier-region">🌐 Rwanda</span>
+                        <span class="carrier-names">Verified Local Cellular</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Test with a full 48-hour free trial. Unlock lifetime pro with a single purchase.</p>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-title">Lifetime Pro License</div>
+                <div class="pricing-price">
+                    $14.99 <span class="period">/ one-time</span>
+                </div>
+                <ul class="pricing-list">
+                    <li>✔ <strong>Unlimited Lifetime Usage</strong> (All core engine updates)</li>
+                    <li>✔ <strong>Instant HMAC License Key Delivery</strong> via Email</li>
+                    <li>✔ <strong>Single PC + Android Device Pairing</strong></li>
+                    <li>✔ <strong>Priority Community Support</strong></li>
+                    <li>✔ <strong>14-Day Money-Back Guarantee</strong></li>
+                </ul>
+                <a href="https://2243482669641.gumroad.com/l/tetherlink-pro" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">
+                    Unlock Lifetime Pro
+                </a>
+            </div>
+
+            <div class="disclaimer-box">
+                <p><strong>* Notice on Network Performance:</strong> Actual throughput speeds and in-game ping depend on local cellular tower distance, carrier band congestion, and hardware specifications. We strongly encourage all users to evaluate their environment using the <strong>48-Hour Full Access Free Trial</strong> prior to purchasing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 (검색 유입 확장용 FAQ 섹션) -->
+    <section class="legal-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about USB tethering, carrier hotspot caps, and setup.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3 style="color: var(--text-main);">How can I share Android mobile data with my Windows PC or Linux without using hotspot data?</h3>
+                <p>Connect your Android smartphone (Android 8.0 or later) to your Windows PC or Linux system using a standard USB cable and launch TetherLink. Your computer's internet traffic is handled seamlessly through your phone's primary mobile data connection, keeping your dedicated hotspot quota untouched.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3 style="color: var(--text-main);">Does TetherLink bypass carrier hotspot speed throttling without root?</h3>
+                <p>Yes. TetherLink works out of the box without root access or an unlocked bootloader. Because your connection runs at full wired USB speeds rather than restricted hotspot tiers, you get full carrier bandwidth on supported unlimited data plans.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3 style="color: var(--text-main);">Why does standard USB tethering still count toward my mobile hotspot cap?</h3>
+                <p>Built-in phone tethering modes flag shared connections separately, allowing mobile carriers to throttle speeds or deduct from your monthly hotspot allowance. TetherLink avoids standard tethering bottlenecks so your connected PC enjoys the same unrestricted data access as your smartphone.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3 style="color: var(--text-main);">Is USB tethering with TetherLink suitable for low-ping online gaming on Windows 11?</h3>
+                <p>Yes. Unlike wireless hotspots or heavy VPN-based workarounds that cause lag spikes and packet loss, TetherLink uses a lightweight wired USB connection engineered for stable ping, smooth online gaming, and fast large-file downloads on Windows 10/11 and Linux.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 결제사 심사관 필수 법적 문서 영역 -->
+    <section class="legal-section" id="legal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Customer Policies &amp; Guarantees</h2>
+                <p>Complete compliance with digital software consumer protection guidelines.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3 style="color: var(--accent-green);">14-Day Money-Back Guarantee (Refund Policy)</h3>
+                <p>We stand behind the performance of TetherLink. If the software does not work with your specific mobile carrier or PC configuration, you are eligible for a <strong>full 100% refund within 14 days of purchase</strong>. No questions asked. Simply contact our support team at <strong>tetherlink.dev@gmail.com</strong> with your Gumroad receipt or order email.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3>Terms of Service &amp; License Delivery</h3>
+                <p>Upon completing checkout, your Pro license key (e.g., <code>XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX</code>) is instantly generated and delivered to your email address. You may activate your license directly inside the TetherLink desktop client by clicking [Enter License Key] (or run <code>sudo tetherlink --key &lt;key&gt;</code> on Linux). Lifetime licenses include all minor and major core engine updates for TetherLink without recurring fees.</p>
+            </div>
+
+            <div class="legal-box">
+                <h3>Privacy &amp; Data Policy</h3>
+                <p>TetherLink is a zero-telemetry local network utility. All network packet routing happens entirely on your local machine and mobile bridge. We do not inspect, log, store, or transmit your gaming traffic or personal browsing data to external servers.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="font-size: 0.75rem; color: #718096; max-width: 800px; margin: 0 auto 12px auto; line-height: 1.5;">
+                <strong>Legal Disclaimer:</strong> TetherLink is an independent software utility and is not affiliated with, authorized, maintained, sponsored, or endorsed by Microsoft, Google (Android), Valve Corporation (Steam), Riot Games, or any telecommunications carrier. All registered trademarks and logos belong to their respective owners.
+            </p>
+            <p>© 2026 TetherLink Team. Official open deployment hosted via GitHub Infrastructure.</p>
+            <p style="margin-top: 8px;">Contact: tetherlink.dev@gmail.com | Support Response Time: &lt; 24 Hours</p>
+        </div>
+    </footer>
+
+    <!-- GitHub 최신 릴리즈 자동 연동 및 쇼케이스 탭 스위처 스크립트 -->
+    <script>
+    function switchTab(index) {
+        const tabs = document.querySelectorAll('.showcase-tab');
+        const items = document.querySelectorAll('.showcase-item');
+        tabs.forEach((tab, i) => {
+            if (i === index) {
+                tab.classList.add('active');
+                items[i].classList.add('active');
+            } else {
+                tab.classList.remove('active');
+                items[i].classList.remove('active');
+            }
+        });
+    }
+
+    fetch('https://api.github.com/repos/TetherLink-dev/TetherLink/releases/latest')
+      .then(res => res.json())
+      .then(data => {
+        data.assets.forEach(asset => {
+          if (asset.name.endsWith('.zip')) {
+            const winBtn = document.querySelector('#btn-download-win');
+            if (winBtn) winBtn.href = asset.browser_download_url;
+          }
+          if (asset.name.endsWith('.run')) {
+            const linuxBtn = document.querySelector('#btn-download-linux');
+            if (linuxBtn) linuxBtn.href = asset.browser_download_url;
+          }
+          if (asset.name.endsWith('.apk')) {
+            const apkBtn = document.querySelector('#btn-download-apk');
+            if (apkBtn) apkBtn.href = asset.browser_download_url;
+          }
+        });
+      })
+      .catch(err => console.error("Release fetch error:", err));
+    </script>
+
+</body>
+</html>
