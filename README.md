@@ -4,7 +4,7 @@
   <a href="https://tetherlink-team.github.io/TetherLink/"><img src="https://img.shields.io/badge/Website-Official%20Site-00FF66?style=flat-square&logo=googlechrome&logoColor=black" alt="Official Website" /></a>
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux-blue?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/Mobile-Android%208%2B%20(No%20Root)-brightgreen?style=flat-square" alt="Mobile" />
-  <img src="https://img.shields.io/badge/Engine-v1.2.3-blueviolet?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/Engine-v1.3.0-blueviolet?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/Status-Stable%20Release-orange?style=flat-square" alt="Status" />
 </p>
 
@@ -19,7 +19,7 @@ A high-performance **System-wide USB tethering bridge** for **Windows 10/11, Lin
 ### ⚡ Quick Start
 - 🌐 **[Official Website & Documentation](https://tetherlink-team.github.io/TetherLink/)** - Setup overview, guides & 48-hour free trial details
 - 📖 **[Hotspot Bypass Guide](https://tetherlink-team.github.io/TetherLink/bypass-hotspot-limit-guide.html)** - Troubleshooting TTL 65 failures, separate APNs & carrier throttling
-- 🚀 **[Download Latest Release (v1.2.3)](https://github.com/tetherlink-team/TetherLink/releases/latest)** - Standalone packages for Windows, Linux & Android *(keep native "USB Tethering" OFF)*
+- 🚀 **[Download Latest Release (v1.3.0)](https://github.com/tetherlink-team/TetherLink/releases/latest)** - Standalone packages for Windows, Linux & Android *(keep native "USB Tethering" OFF)*
 
 ---
 
