@@ -68,7 +68,7 @@ https://github.com/user-attachments/assets/f5df4a79-ec05-4083-928a-0e9e0e1933b9
 2. Connect USB cable, allow the prompt, and tap **Start** in the mobile app.
 3. Launch `TetherLink.exe` (or run installer) and click **Connect TetherLink Bridge**.
 4. (Optional) In the desktop client, keep **"Keep Phone Screen Awake (Prevents Throttling)"** checked to prevent OS-level USB bus sleep.
-
+5. (Optional) Enable **"Auto-Connect (When Mobile App is Active)"** for automatic reconnection after reboots or cable replugs, and minimize to the **System Tray** to monitor live speeds and session data.
 ---
 
 ### 🐧 Linux Setup (CLI)
@@ -85,6 +85,9 @@ sudo ./TetherLink_Installer.run
 ```bash
 # Run the tunnel daemon
 sudo tetherlink
+
+# Auto-connect standby mode (auto-reconnects when phone is ready)
+sudo tetherlink --auto
 
 # Check trial or license status
 sudo tetherlink --status
