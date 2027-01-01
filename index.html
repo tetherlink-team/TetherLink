@@ -968,14 +968,21 @@ sudo tetherlink</pre>
         </div>
     </section>
 
-    <footer>
+<footer>
         <div class="container">
             <p style="font-size: 0.75rem; color: #718096; max-width: 800px; margin: 0 auto 12px auto; line-height: 1.5;">
-                <strong>Legal Disclaimer:</strong> TetherLink is an independent software utility and is not affiliated with, authorized, maintained, sponsored, or endorsed by Microsoft, Google (Android), Valve Corporation (Steam), Riot Games, or any telecommunications carrier. All registered trademarks and logos belong to their respective owners.
+                <strong>Platform &amp; Legal Notice:</strong> TetherLink (tetherlink-team) supports Windows 10/11, Linux CLI, and Android 8.0+ only (no iOS, macOS, or App Store version). Independent software utility not affiliated with Microsoft, Google (Android), Valve Corporation (Steam), Riot Games, any similarly named mobile store app, or any telecommunications carrier.
             </p>
             <p>© 2026 TetherLink Team. Official open deployment hosted via GitHub Infrastructure.</p>
-            <p style="margin-top: 8px;">Contact: tetherlink.dev@gmail.com | Support Response Time: &lt; 24 Hours</p>
-            <p style="margin-bottom: 8px;"><a href="./bypass-hotspot-limit-guide.html" style="color: #00E5FF; text-decoration: none;">📖 Carrier Hotspot Bypass &amp; USB Tethering Guide</a></p>
+            <p style="margin-top: 8px; margin-bottom: 14px;">Contact: tetherlink.dev@gmail.com | Support Response Time: &lt; 24 Hours</p>
+            <p style="font-size: 0.85rem; line-height: 1.9;">
+                <span style="color: #718096; font-weight: 600;">📖 Technical Guides:</span>
+                <a href="./bypass-hotspot-limit-guide.html" style="color: #00E5FF; text-decoration: none; margin: 0 8px;">Hotspot Bypass Guide</a> ·
+                <a href="./ttl-65-not-working-guide.html" style="color: #00E5FF; text-decoration: none; margin: 0 8px;">TTL 65 Fix</a> ·
+                <a href="./linux-usb-tethering-guide.html" style="color: #00E5FF; text-decoration: none; margin: 0 8px;">Linux CLI Guide</a> ·
+                <a href="./usb-tethering-online-gaming-guide.html" style="color: #00E5FF; text-decoration: none; margin: 0 8px;">PC Gaming via USB</a> ·
+                <a href="./mobile-internet-for-laptop-travel-guide.html" style="color: #00E5FF; text-decoration: none; margin: 0 8px;">Travel &amp; RV Internet</a>
+            </p>
         </div>
     </footer>
 
@@ -995,9 +1002,10 @@ sudo tetherlink</pre>
         });
     }
 
-    fetch('https://api.github.com/repos/TetherLink-dev/TetherLink/releases/latest')
+    fetch('https://api.github.com/repos/tetherlink-team/TetherLink/releases/latest')
       .then(res => res.json())
       .then(data => {
+        if (!data || !Array.isArray(data.assets)) return;
         data.assets.forEach(asset => {
           if (asset.name.endsWith('.zip')) {
             const winBtn = document.querySelector('#btn-download-win');
